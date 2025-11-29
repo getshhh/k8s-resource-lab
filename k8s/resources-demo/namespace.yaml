@@ -1,0 +1,7 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: resources-demo
+  labels:
+    app.kubernetes.io/name: resources-demo
+

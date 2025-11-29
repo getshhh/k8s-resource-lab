@@ -1,0 +1,28 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: nginx-oversized
+  namespace: resources-demo
+  labels:
+    app: nginx-oversized
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: nginx-oversized
+  template:
+    metadata:
+      labels:
+        app: nginx-oversized
+    spec:
+      containers:
+        - name: nginx
+          image: nginx:1.25
+          resources:
+            requests:
+              cpu: 400m
+              memory: 256Mi
+            limits:
+              cpu: 500m
+              memory: 512Mi
+

@@ -1,0 +1,30 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: stress-ng
+  namespace: resources-demo
+  labels:
+    app: stress-ng
+spec:
+  containers:
+    - name: stress
+      image: polinux/stress
+      command:
+        - stress
+      args:
+        - --cpu
+        - "2"
+        - --vm
+        - "1"
+        - --vm-bytes
+        - 384M
+        - --timeout
+        - 120s
+      resources:
+        requests:
+          cpu: 100m
+          memory: 128Mi
+        limits:
+          cpu: 200m
+          memory: 256Mi
+
